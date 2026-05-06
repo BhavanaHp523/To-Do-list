@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Tasks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+        <div class="login-panel">
+          <p class="eyebrow">Simple To-Do List</p>
+          <h1 id="loginTitle">Plan today with a clean task list.</h1>
+          <form id="loginForm" class="stacked-form">
+            <label>
+              Username or email
+              <input id="loginName" type="text" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" autocomplete="current-password" required minlength="4" />
+            </label>
+            <button type="submit">Log in</button>
+          </form>
+          <p class="hint">Use any username/email and any password with at least 4 characters.</p>
+        </div>
+      </section>
+
+      <section class="tasks-view is-hidden" id="tasksView" aria-labelledby="tasksTitle">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Daily Tasks</p>
+            <h1 id="tasksTitle">Welcome, <span id="userName"></span></h1>
+          </div>
+          <button class="ghost-button" id="logoutButton" type="button">Log out</button>
+        </header>
+
+        <section class="task-composer" aria-labelledby="composerTitle">
+          <h2 id="composerTitle">Add Task</h2>
+          <form id="taskForm" class="task-form">
+            <input id="taskTitle" type="text" placeholder="Task title" required maxlength="80" />
+            <textarea id="taskDescription" placeholder="Optional description" maxlength="300"></textarea>
+            <button type="submit" id="saveTaskButton">Add task</button>
+          </form>
+        </section>
+
+        <section class="overview" aria-label="Task summary">
+          <div>
+            <span id="pendingCount">0</span>
+            <p>Pending</p>
+          </div>
+          <div>
+            <span id="completedCount">0</span>
+            <p>Completed</p>
+          </div>
+          <div>
+            <span id="totalCount">0</span>
+            <p>Total</p>
+          </div>
+        </section>
+
+        <section class="task-board" aria-label="Task lists">
+          <div class="task-column">
+            <div class="column-heading">
+              <h2>Pending Tasks</h2>
+            </div>
+            <div id="pendingTasks" class="task-list"></div>
+          </div>
+          <div class="task-column">
+            <div class="column-heading">
+              <h2>Completed Tasks</h2>
+            </div>
+            <div id="completedTasks" class="task-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <div class="task-copy">
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="task-actions">
+          <button class="status-button" type="button"></button>
+          <button class="edit-button" type="button">Edit</button>
+          <button class="delete-button" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
